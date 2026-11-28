@@ -3,7 +3,7 @@
 > **移植版（均缺乏测试，可能存在恶性 BUG）**
 >
 > - 1.12.2 Forge：[源码](https://github.com/WT1789aa/AplayLab/tree/1.12.2) · [下载 1.12.2-r10](https://github.com/WT1789aa/AplayLab/releases/tag/1.12.2-r10)
-> - 1.21.11 NeoForge：[下载 1.21.11-r10](https://github.com/WT1789aa/AplayLab/releases/tag/1.21.11-r10)（本次未附源码）
+> - 1.21.11 NeoForge：[源码](https://github.com/WT1789aa/AplayLab/tree/1.21.11) · [下载 1.21.11-r10](https://github.com/WT1789aa/AplayLab/releases/tag/1.21.11-r10)
 
 用一条指令，把本地 MP3/OGG 播给指定的玩家听。音频在**接收方客户端**本地读取，通过 Minecraft 自己的 OpenAL 声音引擎输出，不抢音频设备、不与 JavaSound 冲突。
 
