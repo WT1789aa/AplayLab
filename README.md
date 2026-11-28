@@ -19,7 +19,7 @@
 ## 安装
 
 1. 安装 Minecraft 1.12.2 + Forge 14.23.5.2847，使用 Java 8 启动。
-2. 把 `aplay-forge-1.12.2-1.0.0-r10.jar` 放进 `.minecraft/mods`。
+2. 把 `aplay-forge-1.12.2-1.2.0.jar` 放进 `.minecraft/mods`。
 3. 单人只需装客户端；**多人游戏的服务器与每个客户端都要装同一版本**。
 
 ## 准备音乐
