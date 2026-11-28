@@ -1,5 +1,7 @@
 # Aplay —— 让服务器放给你听的自定义音乐
 
+> 🌐 **中文（本页）** · [English](README.en.md)
+
 > **移植版（均缺乏测试，可能存在恶性 BUG）**
 >
 > - 1.12.2 Forge：[源码](https://github.com/WT1789aa/AplayLab/tree/1.12.2) · [下载 v1.2.0-forge-1.12.2](https://github.com/WT1789aa/AplayLab/releases/tag/v1.2.0-forge-1.12.2)
