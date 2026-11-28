@@ -1,0 +1,66 @@
+plugins {
+    id 'java'
+    id 'net.minecraftforge.gradle' version '[6.0,6.2)'
+    id 'com.github.johnrengelman.shadow' version '8.1.1'
+}
+version = '1.0.0-r8'
+group = 'cn.blockforge.generated.aplaylabaplaymp3confi'
+base { archivesName = 'aplaylab_aplay_mp3_confi' }
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+minecraft { mappings channel: 'official', version: '1.20.1' }
+repositories { mavenCentral() }
+configurations {
+    // 独立配置：仅用于把纯 Java 的 MP3 解码器合并进交付 jar，绝不包含 Minecraft/Forge
+    embed
+}
+dependencies {
+    minecraft 'net.minecraftforge:forge:1.20.1-47.4.0'
+    // 客户端 MP3 解码：classic JLayer 1.0.1（javazoom.jl.*，运行时零传递依赖）
+    implementation 'javazoom:jlayer:1.0.1'
+    embed 'javazoom:jlayer:1.0.1'
+    // 客户端 OGG Vorbis 解码：JavaSound SPI，运行时随模组 jar 一起提供
+    implementation 'com.tianscar.javasound:javasound-vorbis:2.1.0'
+    embed 'com.tianscar.javasound:javasound-vorbis:2.1.0'
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+processResources {
+    def props = [mod_id: 'aplaylab_aplay_mp3_confi', mod_name: 'AplayLab', mod_version: project.version,
+                 minecraft_version: '1.20.1', forge_version: '47.4.0']
+    inputs.properties props
+    filteringCharset = 'UTF-8'
+    filesMatching('META-INF/mods.toml') { expand props }
+}
+// 普通 jar 只作为不含解码库的调试产物；玩家安装的是下方经过重定位的 Shadow jar。
+jar {
+    archiveClassifier = 'slim'
+    finalizedBy('reobfJar')
+}
+
+// 将内嵌解码库重定位到本模组私有命名空间，避免其他模组携带相同 JLayer/OGG 库时
+// 触发 Java 模块层的 "Modules ... export package ..." 启动崩溃。
+shadowJar {
+    archiveClassifier = ''
+    configurations = [project.configurations.embed]
+
+    relocate 'javazoom.jl', "${project.group}.internal.javazoom.jl"
+    relocate 'com.github.axet.jvorbis', "${project.group}.internal.jvorbis"
+
+    // OGG 解码器通过 JavaSound SPI 加载；合并服务文件时 Shadow 会同步改写实现类名。
+    mergeServiceFiles()
+
+    exclude 'META-INF/MANIFEST.MF'
+    exclude 'META-INF/*.SF'
+    exclude 'META-INF/*.DSA'
+    exclude 'META-INF/*.RSA'
+    exclude 'module-info.class'
+
+    finalizedBy('reobfShadowJar')
+}
+
+reobf {
+    shadowJar {}
+}
+
+tasks.named('build').configure {
+    dependsOn('shadowJar')
+}
