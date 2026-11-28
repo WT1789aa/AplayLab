@@ -14,13 +14,13 @@
 
 ## 下载
 
-到 [Releases](../../releases) 找 **`1.21.11-r10`**（会标注 Pre-release）。
+到 [Releases](../../releases) 找 **`v1.2.0-neoforge-1.21.11`**（会标注 Pre-release）。
 
 | 版本 | 位置 |
 | --- | --- |
-| 1.21.11 NeoForge | 本分支 + `1.21.11-r10` Release |
-| 1.20.1 Forge | [`main` 分支](../../tree/main) · [v1.1.8-hotfix](../../releases/tag/v1.1.8-hotfix) |
-| 1.12.2 Forge | [`1.12.2` 分支](../../tree/1.12.2) · [1.12.2-r10](../../releases/tag/1.12.2-r10) |
+| 1.21.11 NeoForge | 本分支 + `v1.2.0-neoforge-1.21.11` Release |
+| 1.20.1 Forge | [`main` 分支](../../tree/main) · [v1.1.8-hotfix-forge-1.20.1](../../releases/tag/v1.1.8-hotfix-forge-1.20.1) |
+| 1.12.2 Forge | [`1.12.2` 分支](../../tree/1.12.2) · [v1.2.0-forge-1.12.2](../../releases/tag/v1.2.0-forge-1.12.2) |
 
 ## 安装
 
@@ -97,9 +97,13 @@ gradle build
 - 中文/特殊字符文件名。
 - 与其它自带 JLayer 的模组共存（重定位应当能避免模块层冲突，但未实测）。
 
-## 许可
+## 许可与合规
 
-**All Rights Reserved**。源码公开仅供查看与参考，未经作者许可请勿重新分发修改版。
+- **代码与素材**：**All Rights Reserved**，完整条款见 [LICENSE](https://github.com/WT1789aa/AplayLab/blob/main/LICENSE)。允许游玩、分享官方发布页；**禁止**转载 jar、二次打包、商业使用。
+- **第三方组件**：内嵌 JLayer（LGPL-2.1）与 javasound-vorbis（LGPL-2.0 / Xiph BSD），归属与合规说明见 [THIRD-PARTY-NOTICES.md](https://github.com/WT1789aa/AplayLab/blob/main/THIRD-PARTY-NOTICES.md)，其许可优先于本仓库条款。
+- **非官方声明**：个人同人作品，与 Mojang Studios / Microsoft 无隶属或授权关系；**不含 Minecraft 原版音频、贴图或模型**，音频由各客户端从自己的游戏本体读取。
+- **无担保**：按"现状"提供，请自行备份存档。
+- **下架**：权利人如有异议，开 Issue 联系，确认后立即移除。
 
 ## 致谢
 
