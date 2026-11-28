@@ -1,0 +1,33 @@
+plugins {
+    id 'java-library'
+    id 'net.neoforged.moddev' version '2.0.143'
+}
+version = mod_version
+group = mod_group_id
+base { archivesName = mod_id }
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+neoForge {
+    version = project.neo_version
+    runs { client { client() }; server { server(); programArgument '--nogui' } }
+    mods { "${mod_id}" { sourceSet(sourceSets.main) } }
+}
+dependencies {
+    // MP3 解码：JLayer 1.0.1，已重定位到本模组私有包名（internal.javazoom.jl），
+    // 避免与其他模组自带同名库时触发 Java 模块层 "export package" 冲突。
+    implementation files('libs/aplay-jlayer-1.0.1-relocated.jar')
+}
+tasks.withType(JavaCompile).configureEach { options.encoding = 'UTF-8' }
+processResources {
+    def props = [minecraft_version: minecraft_version, minecraft_version_range: minecraft_version_range,
+                 neo_version: neo_version, loader_version_range: loader_version_range,
+                 mod_id: mod_id, mod_name: mod_name, mod_license: mod_license, mod_version: mod_version]
+    inputs.properties props
+    filteringCharset = 'UTF-8'
+    filesMatching('META-INF/neoforge.mods.toml') { expand props }
+}
+// 解码库不在 Maven 仓库里，随模组 jar 一起打包（等价于旧版 shadow 合并的产物）。
+tasks.named('jar', Jar) {
+    from(zipTree('libs/aplay-jlayer-1.0.1-relocated.jar')) {
+        exclude 'META-INF/**'
+    }
+}
