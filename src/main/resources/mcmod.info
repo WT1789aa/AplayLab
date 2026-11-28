@@ -1,0 +1,12 @@
+[
+  {
+    "modid": "aplaylab_aplay_mp3_confi",
+    "name": "APlay 多人音频播放",
+    "description": "用 aplay start|stop|shut|reload 指令让玩家播放各自 config/aplay/music 目录里的 MP3/OGG 音频。仅 OP2 可用。",
+    "version": "${version}",
+    "mcversion": "${mcversion}",
+    "authorList": [
+      "AutoMods"
+    ]
+  }
+]

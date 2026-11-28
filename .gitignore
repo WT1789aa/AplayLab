@@ -1,0 +1,12 @@
+build/
+.gradle/
+run/
+logs/
+*.class
+
+# IDE / 系统
+.idea/
+*.iml
+out/
+*.log
+.DS_Store

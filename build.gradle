@@ -1,0 +1,33 @@
+buildscript {
+    repositories { maven { url = 'https://maven.minecraftforge.net/' }; mavenCentral(); gradlePluginPortal() }
+    dependencies { classpath 'net.minecraftforge.gradle:ForgeGradle:2.3-SNAPSHOT' }
+}
+apply plugin: 'net.minecraftforge.gradle.forge'
+version = '1.0.0-r10'
+group = 'cn.blockforge.generated.aplaylabaplaymp3confi'
+archivesBaseName = 'aplaylab_aplay_mp3_confi'
+sourceCompatibility = targetCompatibility = '1.8'
+minecraft { version = '1.12.2-14.23.5.2847'; runDir = 'run'; mappings = 'stable_39' }
+dependencies {
+    // 内嵌解码库：classic JLayer(MP3) + OGG Vorbis JavaSound SPI，
+    // 直接从 1.20.1 版产物抽出（已重定位到本模组 internal 包，全部 Java 8 字节码，纯 Java 无原生库）
+    compile fileTree(dir: 'libs', include: ['*.jar'])
+}
+tasks.withType(JavaCompile) { options.encoding = 'UTF-8' }
+// 把解码库直接合并进模组 jar（1.12.2 时代的标准内嵌做法），
+// 保留 META-INF/services 下的 JavaSound SPI 描述文件，纯 Java 类不参与重映射不受 reobf 影响。
+jar {
+    from({ fileTree(dir: 'libs', include: ['*.jar']).collect { zipTree(it) } })
+    exclude 'META-INF/MANIFEST.MF'
+    exclude 'META-INF/maven/**'
+    exclude 'META-INF/*.SF'
+    exclude 'META-INF/*.DSA'
+    exclude 'META-INF/*.RSA'
+    exclude '**/module-info.class'
+}
+processResources {
+    inputs.property 'version', project.version
+    inputs.property 'mcversion', project.minecraft.version
+    from(sourceSets.main.resources.srcDirs) { include 'mcmod.info'; expand 'version': project.version, 'mcversion': project.minecraft.version }
+    from(sourceSets.main.resources.srcDirs) { exclude 'mcmod.info' }
+}
