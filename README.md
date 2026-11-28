@@ -100,12 +100,13 @@ gradle shadowJar
 
 ## 许可与合规
 
-- **代码与素材**：**All Rights Reserved**，完整条款见 [LICENSE](https://github.com/WT1789aa/AplayLab/blob/main/LICENSE)。允许游玩、分享官方发布页；**禁止**转载 jar、二次打包、商业使用。
+- **代码与素材**：**All Rights Reserved**，完整条款见 [LICENSE](https://github.com/WT1789aa/AplayLab/blob/main/LICENSE)（[English 版](https://github.com/WT1789aa/AplayLab/blob/main/LICENSE.en.md) 为 **AI 翻译、未经审查**，以中文版为准）。允许游玩、分享官方发布页；**禁止**转载 jar、二次打包、商业使用。
 - **第三方组件**：内嵌 JLayer 1.0.1（LGPL-2.1）与 javasound-vorbis 2.1.0（LGPL-2.0 / Xiph BSD）。归属与合规说明见 [THIRD-PARTY-NOTICES.md](https://github.com/WT1789aa/AplayLab/blob/main/THIRD-PARTY-NOTICES.md)，**许可证全文**见 [licenses/](https://github.com/WT1789aa/AplayLab/tree/main/licenses)，重建与重新链接方法见 [docs/重新构建内嵌解码库.md](https://github.com/WT1789aa/AplayLab/blob/main/docs/重新构建内嵌解码库.md)。上述许可优先于本仓库条款。
 - **非官方声明**：个人同人作品，与 Mojang Studios / Microsoft 无隶属或授权关系；**不含 Minecraft 原版音频、贴图或模型**，音频由各客户端从自己的游戏本体读取。
 - **使用者责任**：本项目不含任何音乐内容；所播音乐需自行取得授权，公开服务器播放可能涉及公开表演权，风险由使用者承担。
 - **无担保**：按"现状"提供，请自行备份存档。
 - **下架**：权利人如有异议，开 Issue 联系，确认后立即移除。
+- **联系与授权**：GitHub Issue 仅作记录（作者**可能长期看不到**）；长时间无回应请发邮箱 <a17881789aa@163.com> 或加 QQ 2966994693。转载、整合包、商用等授权见 [AUTHORIZATION.md](https://github.com/WT1789aa/AplayLab/blob/main/AUTHORIZATION.md)。
 
 ## 致谢
 
