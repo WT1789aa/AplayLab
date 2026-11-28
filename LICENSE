@@ -66,3 +66,8 @@ MINECRAFT 是 Mojang Synergies AB 的商标。本项目仅在说明兼容性时�
 | javasound-vorbis 2.1.0（© Tianscar 等） | Aplay 1.20.1 / 1.12.2 内嵌 | GNU LGPL 2.0 + Xiph.Org BSD | [licenses/LGPL-2.0.txt](licenses/LGPL-2.0.txt) · [licenses/Xiph-BSD.txt](licenses/Xiph-BSD.txt) |
 
 上述组件遵循各自许可，**其条款优先于本许可**；本项目仅对其进行包名重定位，未修改其功能逻辑，重建方法见 [docs/重新构建内嵌解码库.md](docs/重新构建内嵌解码库.md)。
+
+
+## 11. 语言
+
+本许可以**中文**写成并为准。任何翻译版本仅为便于理解，如与中文版存在歧义或冲突，均以中文版为准。
