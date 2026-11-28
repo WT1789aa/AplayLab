@@ -82,12 +82,13 @@ Port branches' `gradle.properties` still point at Linux JDK paths (`/opt/jdks/..
 
 ## License & compliance
 
-- **Code and assets: All Rights Reserved.** See [LICENSE](https://github.com/WT1789aa/AplayLab/blob/main/LICENSE). Playing and sharing official release links is allowed; **redistributing jars, repacking or commercial use is not**.
+- **Code and assets: All Rights Reserved.** See [LICENSE](https://github.com/WT1789aa/AplayLab/blob/main/LICENSE) (an [English version](https://github.com/WT1789aa/AplayLab/blob/main/LICENSE.en.md) is provided as an **AI translation, unreviewed**; the Chinese text prevails). Playing and sharing official release links is allowed; **redistributing jars, repacking or commercial use is not**.
 - **Third-party components bundled**: JLayer 1.0.1 (**LGPL-2.1**) and, on 1.20.1 / 1.12.2, javasound-vorbis 2.1.0 (**LGPL-2.0** + **Xiph BSD**). Attribution: [THIRD-PARTY-NOTICES.md](https://github.com/WT1789aa/AplayLab/blob/main/THIRD-PARTY-NOTICES.md) · full license texts: [licenses/](https://github.com/WT1789aa/AplayLab/tree/main/licenses) · rebuild / relink steps: [docs/重新构建内嵌解码库.md](https://github.com/WT1789aa/AplayLab/blob/main/docs/重新构建内嵌解码库.md). Those licenses take precedence over this repository's terms.
 - **User responsibility:** this mod ships **no music**. You must hold the rights to whatever you play. Playing music on a **public server** may count as public performance and require additional licensing — that responsibility is yours, not the author's.
 - **No Minecraft assets** are redistributed; audio is read from each client's own game files.
 - **No warranty.** Provided "as is"; back up your world.
 - **Takedown:** rights holders can open an Issue and the content will be removed.
+- **Contact & authorization**: GitHub Issues are kept for the record only (the author **may not see them for a long time**); if there is no reply, email <a17881789aa@163.com> or add QQ 2966994693. For redistribution / modpack / commercial licenses see [AUTHORIZATION.md](https://github.com/WT1789aa/AplayLab/blob/main/AUTHORIZATION.md).
 
 ## Credits
 
